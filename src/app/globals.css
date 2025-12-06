@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+@theme {
+  /* Map Tailwind's "font-sans" to Geist Sans */
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  
+  /* Map Tailwind's "font-serif" to Geist Mono for that "Code/Tech" look */
+  --font-serif: var(--font-geist-mono); 
+
+  /* Brand Colors */
+  --color-applause-blue: #10b981; /* Emerald Green */
+  --color-applause-dark: #0a0a0a; /* Deep Black */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Base styles */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-applause-dark);
+  color: #e2e8f0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hide scrollbar utility */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
