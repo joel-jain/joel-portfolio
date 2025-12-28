@@ -13,17 +13,17 @@ export default function Hero() {
         className="font-serif text-xs md:text-sm tracking-[0.2em] text-emerald-500 mb-6 uppercase"
       >
     
-        Designer | Developer
+        <i>JOEL&#39;s</i>
       </motion.span>
 
       {/* Main Title - Now Bold Sans-Serif */}
       <motion.h1 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.4, duration: 0.8 }}
+        transition={{ delay: 0.1, duration: 0.4 }}
         className="font-sans font-extrabold text-7xl md:text-9xl text-white mb-6 tracking-tighter"
       >
-        JOEL
+        PROJECTS
       </motion.h1>
 
       {/* Subtitle */}
@@ -33,8 +33,7 @@ export default function Hero() {
         transition={{ delay: 0.8 }}
         className="text-gray-400 text-lg md:text-xl max-w-lg font-light"
       >
-        Building digital experiences with code and creativity.
-      </motion.p>
+        Designer | Developer      </motion.p>
     </section>
   );
 }

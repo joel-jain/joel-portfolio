@@ -26,3 +26,14 @@ body {
     display: none;
   }
 }
+
+/* Only hide cursor on devices that actually have a mouse */
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  
+  a, button, [role="button"] {
+    cursor: none;
+  }
+}
