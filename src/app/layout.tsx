@@ -32,7 +32,7 @@ export default function RootLayout({
       <body className={cn(
         geistSans.variable, 
         geistMono.variable,
-        "bg-[#0a0a0a] text-slate-200 antialiased selection:bg-emerald-500 selection:text-white"
+        "bg-applause-dark text-slate-200 antialiased selection:bg-emerald-500 selection:text-white"
       )}>
         <SmoothScroll>
           <Navigation />
