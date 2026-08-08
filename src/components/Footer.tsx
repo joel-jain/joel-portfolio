@@ -16,7 +16,7 @@ export default function Footer() {
           
           <div className="mt-6 md:mt-0">
              <p className="text-gray-600 text-[10px] uppercase tracking-wider font-serif">
-              Design inspired by <a href="https://applause.dev" target="_blank" className="hover:text-emerald-500 underline decoration-dotted transition-colors">Applause</a>
+              © {new Date().getFullYear()} Joel. All rights reserved.
             </p>
           </div>
         </div>
@@ -33,16 +33,15 @@ export default function Footer() {
         <div className="col-span-1">
           <h4 className="font-serif text-xs text-emerald-500 mb-6 tracking-widest uppercase">Connect</h4>
           <ul className="space-y-4 text-sm font-medium text-gray-400 font-sans">
-            <li><Link href="#" className="hover:text-emerald-500 transition-colors">LinkedIn</Link></li>
-            <li><Link href="#" className="hover:text-emerald-500 transition-colors">GitHub</Link></li>
-            <li><Link href="#" className="hover:text-emerald-500 transition-colors">Twitter / X</Link></li>
+            <li><a href="https://linkedin.com/in/joel-jain" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-500 transition-colors">LinkedIn</a></li>
+            <li><a href="https://github.com/joel-jain" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-500 transition-colors">GitHub</a></li>
+            <li><a href="https://x.com/joeljain14" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-500 transition-colors">Twitter / X</a></li>
           </ul>
         </div>
 
          <div className="col-span-1">
           <h4 className="font-serif text-xs text-emerald-500 mb-6 tracking-widest uppercase">Contact</h4>
           <ul className="space-y-4 text-sm font-medium text-gray-400 font-sans">
-            {/* UPDATED EMAIL HERE */}
             <li><a href="mailto:joeljain14@gmail.com" className="hover:text-emerald-500 transition-colors">joeljain14@gmail.com</a></li>
           </ul>
         </div>

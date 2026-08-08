@@ -26,9 +26,9 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     tagline: "System Architecture • Android",
     description: "A location-based attendance system designed to eliminate manual logs. It uses GPS geofencing to validate student presence within classroom boundaries, featuring real-time location tracking and an admin dashboard.",
     founded: "2024",
-    color: "#10b981", // Emerald Green
-    link: "https://github.com/joel-jain",
-    src: "/projects/geofencing.png" // <--- ADDED IMAGE PATH
+    color: "#10b981",
+    link: "https://github.com/joel-jain/GeoSafe_Build_V",
+    src: "/projects/geofencing.png"
   },
   {
     id: "project-4",
@@ -36,8 +36,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     tagline: "Web Development • Next.js",
     description: "The interactive site you are visiting. Built to tell a cohesive story of growth. Features a custom magnetic cursor, smooth scroll physics, and a component-based architecture designed for performance and motion.",
     founded: "2025",
-    color: "#f43f5e", // Rose
-    link: "https://github.com/joel-jain/portfolio",
-    src: "/projects/portfolio.png" // <--- ADDED IMAGE PATH
+    color: "#f43f5e",
+    link: "https://github.com/joel-jain/joel-portfolio",
+    src: "/projects/portfolio.png"
   },
 ];
