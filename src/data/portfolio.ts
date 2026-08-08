@@ -3,33 +3,41 @@ export interface PortfolioItem {
   name: string;
   tagline: string;
   description: string;
-  founded: string; // Changed from "Founded" to "Year" in context
+  founded: string; 
   color: string;
+  link?: string;
+  src: string; // <--- ADDED THIS FIELD
 }
 
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
     id: "project-1",
-    name: "AI Vision",
-    tagline: "Python based object detection system.",
-    description: "A machine learning project that identifies objects in real-time using OpenCV and TensorFlow. Designed to help visually impaired individuals navigate their surroundings.",
+    name: "WordClock Native",
+    tagline: "Mobile Engineering • React Native",
+    description: "A production-ready React Native app featuring a dynamic typographic grid and native Android widgets. Built with clean architecture and a complete CI/CD pipeline to automate builds. It re-imagines how we read time.",
     founded: "2024",
-    color: "#3b82f6", // Blue
+    color: "#eab308", // Yellow/Gold
+    link: "https://github.com/joel-jain/WordClock-react-native",
+    src: "/projects/wordclock.png" // <--- ADDED IMAGE PATH
   },
   {
     id: "project-2",
-    name: "CryptoDash",
-    tagline: "Real-time cryptocurrency tracking dashboard.",
-    description: "A responsive React application fetching live market data from CoinGecko API. Features include interactive charts, portfolio tracking, and price alerts.",
-    founded: "2023",
+    name: "Geofencing Attendance",
+    tagline: "System Architecture • Android",
+    description: "A location-based attendance system designed to eliminate manual logs. It uses GPS geofencing to validate student presence within classroom boundaries, featuring real-time location tracking and an admin dashboard.",
+    founded: "2024",
     color: "#10b981", // Emerald Green
+    link: "https://github.com/joel-jain",
+    src: "/projects/geofencing.png" // <--- ADDED IMAGE PATH
   },
   {
-    id: "project-3",
-    name: "EduManage",
-    tagline: "Comprehensive student management system.",
-    description: "Full-stack web application built with Next.js and PostgreSQL. streamlining attendance, grading, and communication between faculty and students.",
-    founded: "2022",
-    color: "#e11d48", // Rose Red
+    id: "project-4",
+    name: "Developer Portfolio",
+    tagline: "Web Development • Next.js",
+    description: "The interactive site you are visiting. Built to tell a cohesive story of growth. Features a custom magnetic cursor, smooth scroll physics, and a component-based architecture designed for performance and motion.",
+    founded: "2025",
+    color: "#f43f5e", // Rose
+    link: "https://github.com/joel-jain/portfolio",
+    src: "/projects/portfolio.png" // <--- ADDED IMAGE PATH
   },
 ];

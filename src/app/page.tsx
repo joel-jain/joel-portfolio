@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export default function HomePage() {
   return (
-    <main className="h-screen w-full bg-[#0a0a0a] overflow-hidden flex relative">
+    <main className="h-screen w-full bg-applause-dark overflow-hidden flex relative">
       
       {/* --- LEFT SIDE: TEXT CONTENT --- */}
       <div className="w-full md:w-1/2 h-full flex flex-col justify-center px-8 md:px-16 z-20 relative">
@@ -34,12 +34,9 @@ export default function HomePage() {
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
             className="font-sans font-black text-[clamp(8rem,18vw,16rem)] text-white tracking-tighter flex items-baseline"
           >
-            LLO<span className="text-emerald-500 text-[0.5em]">.</span>
+            LLO<span className="text-emerald-500 text-[.99em]">!</span>
           </motion.h1>
         </div>
-
-        {/* (Deleted "Scroll Down" indicator here) */}
-        
       </div>
 
       {/* --- RIGHT SIDE: IMAGE --- */}
@@ -48,11 +45,11 @@ export default function HomePage() {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1 }}
-          className="relative w-full h-full bg-gradient-to-br from-[#111] to-[#050505] flex items-end justify-center"
+          className="relative w-full h-full bg-linear-to-br from-applause-dark to-applause-light flex items-end justify-center"
         >
             {/* UNCOMMENT THIS WHEN YOU HAVE THE IMAGE */}
             { <Image 
-               src="/joel_nobg_hgrad.png" 
+               src="/joel_outline_transparent.png" 
                alt="Joel"
                fill
                className="object-cover object-bottom md:object-contain"

@@ -31,8 +31,7 @@ export default function RootLayout({
     <html lang="en" className="dark">
       <body className={cn(
         geistSans.variable, 
-        geistMono.variable, 
-        // 3. Update selection color to Emerald
+        geistMono.variable,
         "bg-[#0a0a0a] text-slate-200 antialiased selection:bg-emerald-500 selection:text-white"
       )}>
         <SmoothScroll>

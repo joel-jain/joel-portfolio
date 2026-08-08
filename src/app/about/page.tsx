@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useScroll } from "framer-motion"; 
+import { motion, useScroll } from "framer-motion";
+import Image from "next/image";
 import { useRef } from "react";
 import { Code, BookOpen, Layers, Target } from "lucide-react";
 import Footer from "@/components/Footer"; 
@@ -22,16 +23,17 @@ const FadeIn = ({ children, delay = 0, className }: { children: React.ReactNode,
 
 export default function AboutPage() {
   const containerRef = useRef(null);
+  // We track scroll for the container, though we aren't using the value explicitly for parallax in this version
   useScroll({
-        target: containerRef,
-        offset: ["start start", "end end"]
-    });
+    target: containerRef,
+    offset: ["start start", "end end"]
+  });
 
   return (
-    <main ref={containerRef} className="bg-[#0a0a0a] min-h-screen text-slate-200 selection:bg-emerald-500 selection:text-white">
+    <main ref={containerRef} className="bg-applause-dark min-h-screen text-slate-200 selection:bg-emerald-500 selection:text-white">
       
       {/* --- HERO SECTION --- */}
-      <section className="h-screen flex flex-col items-center justify-center px-6 relative">
+      <section className="h-screen flex flex-col items-center justify-center px-6 relative overflow-hidden">        
         <div className="max-w-3xl text-center z-10">
           <FadeIn>
             <h1 className="font-sans font-bold text-4xl md:text-6xl tracking-tighter mb-8 text-white">
@@ -55,7 +57,7 @@ export default function AboutPage() {
           className="absolute bottom-12 flex flex-col items-center gap-4 opacity-50"
         >
           <span className="text-[10px] font-serif uppercase tracking-widest text-gray-500">The Journey</span>
-          <div className="h-12 w-px bg-gradient-to-b from-gray-500 to-transparent" />
+          <div className="h-12 w-px bg-linear-to-b from-gray-500 to-transparent" />
         </motion.div>
       </section>
 
@@ -140,7 +142,7 @@ export default function AboutPage() {
             </FadeIn>
 
             {/* Story Block 3 - Final Year Project */}
-            <FadeIn delay={0.3} className="md:col-span-2 mt-8 p-8 border border-white/5 rounded-2xl bg-[#0a0a0a]">
+            <FadeIn delay={0.3} className="md:col-span-2 mt-8 p-8 border border-white/5 rounded-2xl bg-applause-dark">
               <div className="flex flex-col md:flex-row gap-8 items-start">
                 <div className="flex-1">
                    <h4 className="font-sans text-2xl font-bold text-white mb-2">Geofencing Attendance System</h4>

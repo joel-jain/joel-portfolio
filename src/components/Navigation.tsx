@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Home, User, Code, FileText, Mail, type LucideIcon } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation"; // <--- Import this
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -15,52 +15,48 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   { name: "Home", icon: Home, href: "/" },
-  
-  // UPDATE THIS LINE: change href from "#about" to "/about"
   { name: "About", icon: User, href: "/about" }, 
-  
   { name: "Projects", icon: Code, href: "/projects" },
-  { name: "Resume", icon: FileText, href: "/resume.pdf" },
+  { name: "Resume", icon: FileText, href: "/resume" },
 ];
+
 export default function Navigation() {
-  const pathname = usePathname(); // <--- Get current URL path
+  const pathname = usePathname();
 
   return (
     <nav className="fixed top-6 right-6 z-50 flex items-start gap-4">
       
-      {/* Status / Email Button */}
+      {/* 1. UPDATED EMAIL HERE */}
       <Link
-        href="mailto:joeljain14@gmail.com"
+        href="mailto:joeljain14@gmail.com" 
         className="group relative bg-emerald-600 text-white px-5 py-3 rounded-lg shadow-lg hover:bg-emerald-500 transition-all active:scale-95 flex flex-col items-center justify-center min-w-[80px]"
       >
         <span className="absolute top-2 right-2 w-2 h-2 bg-green-300 rounded-full animate-pulse" />
         <span className="text-[10px] font-sans font-bold uppercase tracking-widest text-emerald-100 group-hover:text-white">
-          Open to
+          Status
         </span>
         <span className="text-xs font-bold font-sans uppercase tracking-widest mt-0.5">
-          Work
+          Open
         </span>
       </Link>
 
-      {/* Navigation Dock */}
       <div className="flex gap-2 bg-[#0a0a0a]/90 backdrop-blur-xl p-2 rounded-lg border border-white/10 shadow-2xl">
         {navItems.map((item) => {
-          // 2. Determine active state dynamically
           const isActive = pathname === item.href;
-          
           return (
             <NavItemComponent 
               key={item.name} 
               item={item} 
-              isActive={isActive} // <--- Pass it down
+              isActive={isActive} 
             />
           );
         })}
         
         <div className="w-px bg-white/10 mx-1 my-2" />
         
+        {/* 2. UPDATED EMAIL HERE */}
         <NavItemComponent 
-            item={{ name: "Contact", icon: Mail, href: "mailto:joel@example.com" }} 
+            item={{ name: "Contact", icon: Mail, href: "mailto:joeljain14@gmail.com" }} 
             isActive={false}
         />
       </div>
@@ -68,7 +64,6 @@ export default function Navigation() {
   );
 }
 
-// 3. Update Component to use the prop
 function NavItemComponent({ item, isActive }: { item: NavItem, isActive: boolean }) {
   const [hovered, setHovered] = useState(false);
 

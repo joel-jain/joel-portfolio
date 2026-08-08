@@ -3,7 +3,9 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { ArrowRight, X } from "lucide-react";
+import { ArrowRight, X, ArrowUpRight } from "lucide-react"; 
+import Link from "next/link"; 
+import Image from "next/image"; // <--- 1. Import Image
 import type { PortfolioItem } from "@/data/portfolio";
 
 interface Props {
@@ -23,10 +25,9 @@ export default function PortfolioItemComponent({ item, isOpen, onClick }: Props)
         onMouseLeave={() => setIsHovered(false)}
         onClick={onClick}
       >
-        {/* Hover Background: Emerald Green */}
         {!isOpen && (
           <motion.div
-            className="absolute inset-0 bg-applause-blue z-0"
+            className="absolute inset-0 bg-emerald-600 z-0"
             initial={{ scaleY: 0 }}
             animate={{ scaleY: isHovered ? 1 : 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
@@ -37,7 +38,6 @@ export default function PortfolioItemComponent({ item, isOpen, onClick }: Props)
         <div className={cn("absolute inset-0 z-0 transition-colors duration-300", isOpen ? "bg-white" : "bg-transparent")} />
 
         <div className="relative z-10 flex items-center justify-between px-6 md:px-10 h-full">
-          {/* UPDATED: Title is now Sans, Bold, Tighter */}
           <h2 className={cn("text-4xl md:text-6xl font-sans font-bold tracking-tighter z-20 shrink-0 transition-colors duration-300", isOpen ? "text-black" : "text-white")}>
             {item.name}
           </h2>
@@ -50,7 +50,6 @@ export default function PortfolioItemComponent({ item, isOpen, onClick }: Props)
             ) : (
               <>
                 <div className={cn("absolute right-0 transition-all duration-300 transform", isHovered ? "opacity-0 translate-y-[-10px]" : "opacity-100")}>
-                  {/* UPDATED: Tagline uses Mono font (font-serif) */}
                   <p className="hidden md:block text-xs font-serif text-gray-400 uppercase tracking-widest text-right">
                     {item.tagline}
                   </p>
@@ -59,10 +58,10 @@ export default function PortfolioItemComponent({ item, isOpen, onClick }: Props)
                 <div className={cn("absolute inset-0 flex items-center transition-opacity duration-300", isHovered ? "opacity-100" : "opacity-0")}>
                   <motion.div
                     className="flex whitespace-nowrap text-white/90 font-mono font-bold uppercase tracking-widest text-sm"
-                    animate={{ x: isHovered ? [0, -1000] : 0 }}
+                    animate={{ x: isHovered ? ["0%", "-50%"] : "0%" }}
                     transition={{ repeat: Infinity, ease: "linear", duration: 20 }}
                   >
-                    {[...Array(10)].map((_, i) => (
+                    {[...Array(20)].map((_, i) => (
                       <span key={i} className="mx-6">{item.tagline}</span>
                     ))}
                   </motion.div>
@@ -91,28 +90,53 @@ export default function PortfolioItemComponent({ item, isOpen, onClick }: Props)
                 <div className="md:col-span-3 space-y-6">
                    <div>
                       <h4 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Year</h4>
-                      {/* UPDATED: Date uses Mono font */}
                       <p className="text-xl font-serif text-black">{item.founded}</p>
                    </div>
+                   
                    <div>
                       <h4 className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Info</h4>
                       <p className="text-sm text-gray-600 leading-relaxed font-sans">{item.description}</p>
+                      
+                      {item.link && (
+                        <Link 
+                            href={item.link}
+                            target="_blank" 
+                            className="inline-flex items-center gap-2 mt-4 text-sm font-bold text-black border-b border-black/20 pb-0.5 hover:border-emerald-500 hover:text-emerald-600 transition-colors group"
+                        >
+                            View Project
+                            <ArrowUpRight size={14} className="group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
+                        </Link>
+                      )}
                    </div>
                 </div>
 
                 <div className="md:col-span-9">
                    <div className="flex gap-4 overflow-x-auto pb-4 no-scrollbar">
-                      {[1, 2, 3].map((i) => (
-                        <div 
-                          key={i} 
-                          className="min-w-[250px] h-[350px] rounded-xl flex items-center justify-center text-white font-bold text-2xl shadow-inner"
-                          style={{ backgroundColor: item.color }}
-                        >
-                          Screen {i}
-                        </div>
-                      ))}
+                      {/* Main Project Image */}
+                      <div className="min-w-[300px] md:min-w-[500px] h-[250px] md:h-[350px] relative rounded-xl overflow-hidden shadow-2xl border border-black/5 group shrink-0">
+                          
+                          {/* 2. REPLACED img WITH Image */}
+                          <Image 
+                              src={item.src} 
+                              alt={item.name}
+                              fill // This tells Next.js to fill the relative parent container
+                              className="object-cover group-hover:scale-105 transition-transform duration-700"
+                              sizes="(max-width: 768px) 100vw, 500px" // Optimization hint for browsers
+                          />
+                          
+                          <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                              <span className="text-white text-xs font-bold uppercase tracking-widest">Preview</span>
+                          </div>
+                      </div>
+
+                      {/* Placeholder for more images */}
+                      <div className="min-w-[200px] h-[250px] md:h-[350px] flex items-center justify-center bg-gray-50 rounded-xl border border-dashed border-gray-300 text-gray-400 font-serif text-xs uppercase tracking-widest shrink-0">
+                          More shots coming soon
+                      </div>
+
                    </div>
                 </div>
+
               </div>
             </div>
           </motion.div>

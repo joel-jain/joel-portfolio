@@ -8,7 +8,7 @@
   --font-serif: var(--font-geist-mono); 
 
   /* Brand Colors */
-  --color-applause-blue: #10b981; /* Emerald Green */
+  --color-applause-green: #10b981;
   --color-applause-dark: #0a0a0a; /* Deep Black */
 }
 
@@ -27,13 +27,30 @@ body {
   }
 }
 
-/* Only hide cursor on devices that actually have a mouse */
-@media (pointer: fine) {
-  body {
-    cursor: none;
+
+/* RESUME PRINT OVERRIDES */
+@media print {
+  /* Hide Navbar, Footer, and Buttons */
+  nav, footer, button {
+    display: none !important;
   }
   
-  a, button, [role="button"] {
-    cursor: none;
+  /* Reset Background Colors to White for Paper */
+  body, main {
+    background-color: white !important;
+    color: black !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+  
+  /* Force the A4 container to fill the page */
+  div[class*="max-w-[210mm]"] {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: auto !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
 }
